@@ -104,7 +104,15 @@ Two query-layer constraints worth knowing before you design:
   rejected.
 - A join's `relationshipName` is mandatory, and an ON term must name the alias being joined.
 
-## 7. Publish and verify in a browser
+## 7. Connect outside services without handling secrets
+
+Never ask the user to paste a password, API key, token or webhook address into the chat. Create
+the service with `create_service` and no secret, then ask the user to open the application in the
+MeroFoundry console, go to **Services**, edit the service and enter the key there. The mail server
+is on **Outbound Sender** and push keys are on **Push credentials**. When the user says it is done,
+check it with `test_service` or `test_outbound_sender`.
+
+## 8. Publish and verify in a browser
 
 Publish the application, then **verify by rendering the page in a real browser**. MeroFoundry
 pages are client-rendered single-page applications, so an HTTP status code from `curl` tells
@@ -115,9 +123,9 @@ Do not report success from an exit code. Look at the rendered page.
 
 ## Quotas
 
-The hobby plan allows 10 models per application. A design that creates a model per entity
-plus a model per permission relation exhausts that quickly; check `get_usage` before
-assuming you have room.
+Limits depend on the workspace's plan. A design that creates a model per entity plus a model
+per permission relation uses models up quickly; check `get_usage` before assuming you have
+room.
 
 ## When something fails
 

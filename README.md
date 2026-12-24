@@ -7,11 +7,17 @@ MCP server for the application's own end users.
 
 - **Endpoint:** `https://platform.merofoundry.com/mcp`
 - **Transport:** Streamable HTTP (JSON-RPC 2.0 over HTTPS)
-- **Auth:** OAuth 2.1 with PKCE, dynamic client registration supported. The consent screen
-  binds the grant to one application in your workspace.
-- **Free tier:** Hobby, 1 workspace, 1 published app, full MCP access, no card.
+- **Auth:** OAuth 2.1 with PKCE, dynamic client registration supported. The connection
+  covers your workspace, and you can limit it to one application on the consent screen.
+- **Free plan:** no card needed. See https://merofoundry.com/pricing for the plans.
 
 ## Connect
+
+**Claude (web, desktop and phone):** open
+[MeroFoundry in the Claude directory](https://claude.ai/directory/connectors/merofoundry) and select
+**Connect**. On Team and Enterprise plans an owner adds it first.
+
+**Claude Code:**
 
 ```bash
 claude mcp add --transport http merofoundry https://platform.merofoundry.com/mcp
@@ -19,6 +25,13 @@ claude mcp add --transport http merofoundry https://platform.merofoundry.com/mcp
 
 Register first at https://platform.merofoundry.com/register, then authorize when your
 client opens the consent screen.
+
+**Any other assistant:** see https://docs.merofoundry.app/mcp-connect.
+
+## Passwords and keys
+
+You enter passwords, API keys and other secrets for outside services in the MeroFoundry console,
+not in the chat. Your assistant sets up the connection and tells you where to enter the key.
 
 ## What is here
 
